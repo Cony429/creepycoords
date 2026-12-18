@@ -76,6 +76,13 @@
   .footer-copy{font-size:0.72rem;color:rgba(255,255,255,0.12);font-family:'Special Elite',serif}
   @keyframes flicker{0%,89%,91%,95%,100%{opacity:1}90%{opacity:0.35}93%{opacity:0.7}94%{opacity:0.4}}
   @media(max-width:768px){nav{padding:14px 20px}.page-hero{padding:48px 20px 40px}.content{padding:0 20px 56px}footer{padding:24px 20px}}
+  .location-actions{display:flex;gap:10px;flex-wrap:wrap;padding:16px 28px;border-top:1px solid var(--border)}
+  .action-btn{display:inline-block;font-family:'Special Elite',serif;font-size:0.74rem;letter-spacing:1px;text-transform:uppercase;padding:9px 16px;border-radius:3px;transition:background 0.2s,border-color 0.2s}
+  .action-btn.stay{background:var(--blood);color:#fff}
+  .action-btn.stay:hover{background:var(--blood-light)}
+  .action-btn.tour{border:1px solid var(--border-red);color:#ddd}
+  .action-btn.tour:hover{border-color:var(--blood-light);color:#fff}
+  .disclosure{font-family:'Special Elite',serif;font-size:0.72rem;color:var(--muted);line-height:1.7;margin-top:48px;padding:16px 20px;border:1px solid var(--border);border-radius:5px;background:rgba(255,255,255,0.01)}
 </style>
   <meta name="p:domain_verify" content="996c2456be0e4cda83f1d13e66c7d00f"/>
 </head>
@@ -122,6 +129,10 @@
       <div class="location-meta-item"><span class="location-meta-label">Ghost tours:</span><span class="location-meta-value">Available October — sleepyhollowcemetery.org</span></div>
       <div class="location-meta-item"><span class="location-meta-label">Best time:</span><span class="location-meta-value">October for full experience</span></div>
     </div>
+    <div class="location-actions">
+      <a class="action-btn stay" href="https://www.booking.com/searchresults.html?ss=Sleepy+Hollow,+NY+10591" data-hotel-search="Sleepy Hollow, NY 10591" rel="sponsored noopener" target="_blank">🛏 Hotels near Sleepy Hollow</a>
+      <a class="action-btn tour" href="https://www.getyourguide.com/s/?q=ghost+tour+Sleepy+Hollow,+New+York" data-tour-search="Sleepy Hollow, New York" rel="sponsored noopener" target="_blank">🕯 Ghost tours in Sleepy Hollow</a>
+    </div>
   </div>
 
   <div class="location-entry">
@@ -142,6 +153,9 @@
       <div class="location-meta-item"><span class="location-meta-label">Coordinates:</span><span class="location-meta-value">40.6992° N, 74.0395° W</span></div>
       <div class="location-meta-item"><span class="location-meta-label">Access:</span><span class="location-meta-value">Hard Hat Tours — saveellisisland.org — book months ahead</span></div>
     </div>
+    <div class="location-actions">
+      <a class="action-btn stay" href="https://www.booking.com/searchresults.html?ss=Battery+Park,+New+York,+NY+10004" data-hotel-search="Battery Park, New York, NY 10004" rel="sponsored noopener" target="_blank">🛏 Hotels near Ellis Island</a>
+    </div>
   </div>
 
   <div class="location-entry">
@@ -161,6 +175,9 @@
     <div class="location-meta">
       <div class="location-meta-item"><span class="location-meta-label">Coordinates:</span><span class="location-meta-value">40.7761° N, 73.9754° W</span></div>
       <div class="location-meta-item"><span class="location-meta-label">Access:</span><span class="location-meta-value">Private residential — exterior only. Strawberry Fields memorial open daily.</span></div>
+    </div>
+    <div class="location-actions">
+      <a class="action-btn stay" href="https://www.booking.com/searchresults.html?ss=1+W+72nd+St,+New+York,+NY+10023" data-hotel-search="1 W 72nd St, New York, NY 10023" rel="sponsored noopener" target="_blank">🛏 Hotels near the Dakota</a>
     </div>
   </div>
 
@@ -204,6 +221,7 @@
     </div>
   </div>
 
+  <div class="disclosure">Some links on this page may be affiliate links, meaning CreepyCoords may earn a small commission if you book through them, at no extra cost to you. This helps support the site.</div>
   <div class="related-states">
     <h2>More <span>Haunted States</span></h2>
     <div class="state-links">
@@ -214,6 +232,9 @@
       <a href="/haunted-places/pennsylvania" class="state-link">👻 Pennsylvania</a>
       <a href="/haunted-places/virginia" class="state-link">👻 Virginia</a>
     </div>
+    <div class="location-actions">
+      <a class="action-btn stay" href="https://www.booking.com/searchresults.html?ss=56+Main+St,+Napanoch,+NY+12458" data-hotel-search="56 Main St, Napanoch, NY 12458" rel="sponsored noopener" target="_blank">🛏 Hotels near the Shanley Hotel</a>
+    </div>
   </div>
 </div>
 <footer>
@@ -221,5 +242,32 @@
   <div class="footer-legal" style="display:flex;gap:18px;flex-wrap:wrap;font-family:'Special Elite',serif;font-size:0.72rem;letter-spacing:1px"><a href="/about" style="color:rgba(255,255,255,0.35)">About</a><a href="/contact" style="color:rgba(255,255,255,0.35)">Contact</a><a href="/privacy" style="color:rgba(255,255,255,0.35)">Privacy Policy</a></div>
   <span class="footer-copy">© 2026 CreepyCoords — Real Places. Real Dread.</span>
 </footer>
+<script>
+/* Affiliate IDs. Empty values keep plain (non-affiliate) links.
+   STAY22_AID:         Stay22 affiliate ID (hotel links go through Stay22's Let Me Allez deep link).
+   TOUR_PROVIDER:      'getyourguide' or 'viator'.
+   TOUR_AFFILIATE_ID:  GetYourGuide partner_id, or Viator pid (e.g. P00123456). Check the format in your partner dashboard.
+   VIATOR_MCID:        Viator campaign mcid from your partner dashboard (only used with Viator). */
+var STAY22_AID = 'creepycoords';
+var TOUR_PROVIDER = 'getyourguide';
+var TOUR_AFFILIATE_ID = '';
+var VIATOR_MCID = '';
+document.querySelectorAll('a[data-hotel-search]').forEach(function (a) {
+  var q = a.getAttribute('data-hotel-search');
+  a.href = STAY22_AID
+    ? 'https://www.stay22.com/allez/roam?aid=' + encodeURIComponent(STAY22_AID) + '&address=' + encodeURIComponent(q)
+    : 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(q);
+});
+document.querySelectorAll('a[data-tour-search]').forEach(function (a) {
+  var q = 'ghost tour ' + a.getAttribute('data-tour-search');
+  if (TOUR_PROVIDER === 'viator') {
+    a.href = 'https://www.viator.com/searchResults/all?text=' + encodeURIComponent(q) +
+      (TOUR_AFFILIATE_ID ? '&pid=' + encodeURIComponent(TOUR_AFFILIATE_ID) + (VIATOR_MCID ? '&mcid=' + encodeURIComponent(VIATOR_MCID) : '') + '&medium=link' : '');
+  } else {
+    a.href = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(q) +
+      (TOUR_AFFILIATE_ID ? '&partner_id=' + encodeURIComponent(TOUR_AFFILIATE_ID) : '');
+  }
+});
+</script>
 </body>
 </html>
