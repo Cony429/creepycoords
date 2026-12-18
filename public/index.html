@@ -415,10 +415,11 @@
 <div class="email-band" id="newsletter">
   <h2>Every Friday at Midnight</h2>
   <p>One haunted location. One verified story. Delivered to your inbox every Friday night — just when you should be sleeping.</p>
-  <div class="email-row">
-    <input type="email" class="email-input" id="emailInput" placeholder="your@email.com">
-    <button class="btn-primary" onclick="handleSubscribe()">Subscribe Free</button>
-  </div>
+  <form class="email-row" id="newsletterForm" onsubmit="handleSubscribe(event)">
+    <input type="email" class="email-input" id="emailInput" name="email" placeholder="your@email.com" required autocomplete="email">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <button type="submit" class="btn-primary">Subscribe Free</button>
+  </form>
   <div class="email-msg" id="emailMsg">You are in. Check your inbox Friday night.</div>
   <p class="email-fine">No spam. Unsubscribe anytime. We write in the dark.</p>
 </div>
@@ -587,13 +588,49 @@ locations.forEach(function(loc) {
   );
 });
 function flyTo(lat,lng,zoom){map.flyTo([lat,lng],zoom,{duration:1.2})}
-function handleSubscribe(){
+</script>
+<script>
+/* Newsletter signup.
+   Right now emails go to Formspree (same account as the contact form).
+   To switch to Kit: create a form in Kit, put its numeric form ID below.
+   When KIT_FORM_ID is set, Kit is used instead of Formspree. */
+var NEWSLETTER = {
+  KIT_FORM_ID: '',
+  FORMSPREE_ENDPOINT: 'https://formspree.io/f/mvzyokok'
+};
+function handleSubscribe(e){
+  if(e) e.preventDefault();
   var input=document.getElementById('emailInput');
   var msg=document.getElementById('emailMsg');
-  if(!input.value||!input.value.includes('@')){input.style.borderColor='rgba(139,0,0,0.7)';input.focus();return;}
-  input.style.display='none';
-  document.querySelector('.email-row button').style.display='none';
-  msg.style.display='block';
+  var btn=document.querySelector('#newsletterForm button');
+  var trap=document.querySelector('#newsletterForm input[name="_gotcha"]');
+  var email=(input.value||'').trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){input.style.borderColor='rgba(139,0,0,0.7)';input.focus();return;}
+  if(trap && trap.value) return;
+  btn.disabled=true; btn.textContent='Sending...';
+  var req;
+  if(NEWSLETTER.KIT_FORM_ID){
+    var kd=new FormData(); kd.append('email_address',email);
+    req=fetch('https://app.kit.com/forms/'+NEWSLETTER.KIT_FORM_ID+'/subscriptions',{method:'POST',body:kd,headers:{'Accept':'application/json'}});
+  } else {
+    var fd=new FormData();
+    fd.append('email',email);
+    fd.append('_subject','New newsletter subscriber');
+    fd.append('form','newsletter');
+    req=fetch(NEWSLETTER.FORMSPREE_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+  }
+  req.then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    input.style.display='none'; btn.style.display='none';
+    msg.style.color='#4caf50';
+    msg.textContent='You are in. Check your inbox Friday night.';
+    msg.style.display='block';
+  }).catch(function(){
+    btn.disabled=false; btn.textContent='Subscribe Free';
+    msg.style.color='#e57373';
+    msg.textContent='Something went wrong. Please try again in a moment.';
+    msg.style.display='block';
+  });
 }
 </script>
 </body>
