@@ -228,7 +228,7 @@
    BOOKING_AID: your Booking.com affiliate ID (added as &aid=...).
    STAY22_AID:  your Stay22 affiliate ID. When set, booking links go through Stay22's Let Me Allez deep link instead. */
 var BOOKING_AID = '';
-var STAY22_AID = '';
+var STAY22_AID = 'creepycoords';
 document.querySelectorAll('a[data-booking-search]').forEach(function (a) {
   var q = a.getAttribute('data-booking-search');
   if (STAY22_AID) {
