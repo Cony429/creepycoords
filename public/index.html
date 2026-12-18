@@ -591,11 +591,10 @@ function flyTo(lat,lng,zoom){map.flyTo([lat,lng],zoom,{duration:1.2})}
 </script>
 <script>
 /* Newsletter signup.
-   Right now emails go to Formspree (same account as the contact form).
-   To switch to Kit: create a form in Kit, put its numeric form ID below.
-   When KIT_FORM_ID is set, Kit is used instead of Formspree. */
+   Emails go to Kit (form/landing page ID below). If Kit fails, they go to
+   Formspree instead so no signup is lost. Empty KIT_FORM_ID = Formspree only. */
 var NEWSLETTER = {
-  KIT_FORM_ID: '',
+  KIT_FORM_ID: '10350604',
   FORMSPREE_ENDPOINT: 'https://formspree.io/f/mvzyokok'
 };
 function handleSubscribe(e){
@@ -608,19 +607,25 @@ function handleSubscribe(e){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){input.style.borderColor='rgba(139,0,0,0.7)';input.focus();return;}
   if(trap && trap.value) return;
   btn.disabled=true; btn.textContent='Sending...';
-  var req;
-  if(NEWSLETTER.KIT_FORM_ID){
-    var kd=new FormData(); kd.append('email_address',email);
-    req=fetch('https://app.kit.com/forms/'+NEWSLETTER.KIT_FORM_ID+'/subscriptions',{method:'POST',body:kd,headers:{'Accept':'application/json'}});
-  } else {
+  function toFormspree(){
     var fd=new FormData();
     fd.append('email',email);
     fd.append('_subject','New newsletter subscriber');
     fd.append('form','newsletter');
-    req=fetch(NEWSLETTER.FORMSPREE_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+    return fetch(NEWSLETTER.FORMSPREE_ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r; });
   }
-  req.then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
+  var req;
+  if(NEWSLETTER.KIT_FORM_ID){
+    var kd=new FormData(); kd.append('email_address',email);
+    /* If Kit fails for any reason, save the email to Formspree so nobody is lost. */
+    req=fetch('https://app.kit.com/forms/'+NEWSLETTER.KIT_FORM_ID+'/subscriptions',{method:'POST',body:kd,headers:{'Accept':'application/json'}})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r; })
+      .catch(toFormspree);
+  } else {
+    req=toFormspree();
+  }
+  req.then(function(){
     input.style.display='none'; btn.style.display='none';
     msg.style.color='#4caf50';
     msg.textContent='You are in. Check your inbox Friday night.';
