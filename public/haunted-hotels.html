@@ -104,7 +104,7 @@
         <div class="hotel-desc">The hotel that inspired Stephen King's The Shining. King stayed in Room 217 in 1974 when the place was nearly empty, and the dread he felt became a novel. Guests still request Room 217 and 401, and report phantom piano music, children in the halls, and lights that turn themselves on.</div>
         <div class="hotel-links">
           <a href="/stories/stanley-hotel" class="link-read">Read the full story</a>
-          <a href="#stay" class="link-book">How to stay there</a>
+          <a href="https://www.booking.com/searchresults.html?ss=The+Stanley+Hotel+Estes+Park" class="link-book" data-booking-search="The Stanley Hotel Estes Park" target="_blank" rel="nofollow sponsored noopener">Check rates at the Stanley →</a>
         </div>
       </div>
     </div>
@@ -118,7 +118,7 @@
         <div class="hotel-desc">Often called America's most haunted hotel. A luxury resort turned fraudulent cancer hospital under con man Norman Baker, where desperate patients paid to be cured and died instead. The basement morgue is still there, and still on the nightly ghost tour. Michael, a stonemason, haunts Room 218.</div>
         <div class="hotel-links">
           <a href="/stories/crescent-hotel" class="link-read">Read the full story</a>
-          <a href="#stay" class="link-book">How to stay there</a>
+          <a href="https://www.booking.com/searchresults.html?ss=1886+Crescent+Hotel+Eureka+Springs" class="link-book" data-booking-search="1886 Crescent Hotel Eureka Springs" target="_blank" rel="nofollow sponsored noopener">Check rates at the Crescent →</a>
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@
         <div class="hotel-desc">A luxury ocean liner turned WWII troopship where at least 49 people died, now a permanently docked hotel. Stateroom B340 was sealed for decades after guests fled in the night. A drowned girl named Jackie haunts a pool that has been empty for years.</div>
         <div class="hotel-links">
           <a href="/stories/queen-mary" class="link-read">Read the full story</a>
-          <a href="#stay" class="link-book">How to stay there</a>
+          <a href="https://www.booking.com/searchresults.html?ss=The+Queen+Mary+Long+Beach" class="link-book" data-booking-search="The Queen Mary Long Beach" target="_blank" rel="nofollow sponsored noopener">Check rates on the Queen Mary →</a>
         </div>
       </div>
     </div>
@@ -143,10 +143,10 @@
         <div class="hotel-rank">No. 4</div>
         <div class="hotel-name">The Cecil Hotel</div>
         <div class="hotel-loc">Los Angeles, California</div>
-        <div class="hotel-desc">Downtown LA's most infamous building, tied to serial killers, unexplained deaths, and the Elisa Lam case, whose body was found in the rooftop water tank after guests complained the water tasted strange. A place where the darkness feels woven into the walls.</div>
+        <div class="hotel-desc">Downtown LA's most infamous building, tied to serial killers, unexplained deaths, and the Elisa Lam case, whose body was found in the rooftop water tank after guests complained the water tasted strange. A place where the darkness feels woven into the walls. The Cecil no longer takes regular hotel guests, but you can stay nearby in Downtown LA and see the building from the street.</div>
         <div class="hotel-links">
           <a href="/stories/cecil-hotel" class="link-read">Read the full story</a>
-          <a href="#stay" class="link-book">How to stay there</a>
+          <a href="https://www.booking.com/searchresults.html?ss=Downtown+Los+Angeles" class="link-book" data-booking-search="Downtown Los Angeles" target="_blank" rel="nofollow sponsored noopener">Find hotels near the Cecil →</a>
         </div>
       </div>
     </div>
@@ -160,7 +160,7 @@
         <div class="hotel-desc">A 1928 jazz-age landmark built over Phoenix's first schoolhouse and its old well. Soon after it opened, a young woman named Leone Jensen leapt from the roof, and a woman in white has drifted the upper floors ever since, alongside the laughter of schoolchildren.</div>
         <div class="hotel-links">
           <a href="/stories/hotel-san-carlos" class="link-read">Read the full story</a>
-          <a href="#stay" class="link-book">How to stay there</a>
+          <a href="https://www.booking.com/searchresults.html?ss=Hotel+San+Carlos+Phoenix" class="link-book" data-booking-search="Hotel San Carlos Phoenix" target="_blank" rel="nofollow sponsored noopener">Check rates at the San Carlos →</a>
         </div>
       </div>
     </div>
@@ -182,7 +182,7 @@
 
   <h2 id="stay">How to <span>Stay the Night</span></h2>
   <div class="intro">
-    <p>Most of these hotels are working, bookable properties, and the rooms tied to their most famous ghosts are the first to sell out, especially around Halloween. If you want Room 217 at the Stanley or Stateroom B340 on the Queen Mary, book well ahead. Below, we point you to each hotel and to books and guides about their history.</p>
+    <p>Most of these hotels are working, bookable properties, and the rooms tied to their most famous ghosts are the first to sell out, especially around Halloween. If you want Room 217 at the Stanley or Stateroom B340 on the Queen Mary, book well ahead. Use the booking link under each hotel above to check rates and availability for your dates. Below are books and guides about their history.</p>
     <div class="book-rec">
       <div class="book-info">
         <div class="book-eyebrow">Recommended Reading</div>
@@ -220,7 +220,23 @@
 </article>
 <footer>
   <a href="/" class="footer-logo">CreepyCoords</a>
+  <div class="footer-legal" style="display:flex;gap:18px;flex-wrap:wrap;font-family:'Special Elite',serif;font-size:0.72rem;letter-spacing:1px"><a href="/about" style="color:rgba(255,255,255,0.35)">About</a><a href="/contact" style="color:rgba(255,255,255,0.35)">Contact</a><a href="/privacy" style="color:rgba(255,255,255,0.35)">Privacy Policy</a></div>
   <span class="footer-copy">2026 CreepyCoords. Real Places. Real Dread.</span>
 </footer>
+<script>
+/* Affiliate IDs. Fill these in once your accounts are approved; empty values keep plain links.
+   BOOKING_AID: your Booking.com affiliate ID (added as &aid=...).
+   STAY22_AID:  your Stay22 affiliate ID. When set, booking links go through Stay22's Let Me Allez deep link instead. */
+var BOOKING_AID = '';
+var STAY22_AID = '';
+document.querySelectorAll('a[data-booking-search]').forEach(function (a) {
+  var q = a.getAttribute('data-booking-search');
+  if (STAY22_AID) {
+    a.href = 'https://www.stay22.com/allez/roam?aid=' + encodeURIComponent(STAY22_AID) + '&address=' + encodeURIComponent(q);
+  } else if (BOOKING_AID) {
+    a.href = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(q) + '&aid=' + encodeURIComponent(BOOKING_AID);
+  }
+});
+</script>
 </body>
 </html>
